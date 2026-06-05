@@ -1,0 +1,645 @@
+/*
+ * EVIDENCE.AI — Premium Cyberpunk Intelligence Dashboard Stylesheet
+ * Custom Styling, Neon Glows, Glassmorphism, and Cyber Interactions
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --infra-dark-bg: #020306;
+  --cyber-bg: #04050a;
+  --panel-bg: rgba(7, 10, 19, 0.65);
+  --border-neon: rgba(0, 240, 255, 0.15);
+  --border-neon-active: rgba(0, 240, 255, 0.4);
+  
+  /* Cyber Lights */
+  --neon-cyan: #00f0ff;
+  --neon-cyan-glow: rgba(0, 240, 255, 0.35);
+  --neon-purple: #a855f7;
+  --neon-purple-glow: rgba(168, 85, 247, 0.35);
+  --neon-magenta: #ff007f;
+  --neon-magenta-glow: rgba(255, 0, 127, 0.35);
+  --neon-emerald: #10b981;
+  --neon-orange: #f59e0b;
+  --neon-red: #ef4444;
+
+  /* Typography */
+  --font-sans: 'Inter', sans-serif;
+  --font-cyber: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ================= BASE ENVIRONMENT STYLES ================= */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--cyber-bg);
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(0, 240, 255, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.04) 0%, transparent 45%),
+    linear-gradient(rgba(0, 240, 255, 0.01) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.01) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  overflow-x: hidden;
+  color: #f1f5f9;
+}
+
+/* Typography Overrides */
+.font-cyber {
+  font-family: var(--font-cyber);
+  letter-spacing: -0.01em;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* ================= ULTRA QUALITY SCROLLBARS ================= */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(4, 5, 10, 0.82);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.18);
+  border-radius: 99px;
+  border: 1px solid rgba(0, 240, 255, 0.05);
+  box-shadow: inset 0 0 4px rgba(0, 240, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.45);
+  box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+/* ================= GLASSMORPHISM SYSTEM ================= */
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-neon);
+  box-shadow: 0 12px 40px 0 rgba(1, 2, 5, 0.65);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.glass-panel-hover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.11), rgba(168, 85, 247, 0.03) 50%, transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(0, 240, 255, 0.35);
+  background: rgba(11, 16, 31, 0.72);
+  box-shadow: 
+    0 16px 45px -10px rgba(0, 0, 0, 0.8),
+    0 0 25px rgba(0, 240, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.glass-panel-hover:hover::before {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.45), rgba(168, 85, 247, 0.25) 50%, rgba(0, 240, 255, 0.05));
+}
+
+/* ================= SPECIAL SECURITY login SHIELD ================= */
+#auth-card {
+  background: rgba(6, 8, 16, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  box-shadow: 
+    0 24px 70px rgba(1, 2, 4, 0.85),
+    0 0 50px rgba(0, 240, 255, 0.12),
+    inset 0 0 30px rgba(0, 240, 255, 0.03);
+  animation: authFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+#auth-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-purple), transparent);
+}
+
+/* ================= ACTIVE SIDEBAR NAVIGATION ELEMENTS ================= */
+#sidebar {
+  background: #05070e;
+  border-right: 1px solid rgba(0, 240, 255, 0.08);
+  box-shadow: 6px 0 30px rgba(1, 2, 4, 0.5);
+}
+
+.nav-item-active {
+  color: var(--neon-cyan) !important;
+  background: rgba(0, 240, 255, 0.06) !important;
+  border: 1px solid rgba(0, 240, 255, 0.2) !important;
+  border-left: 3px solid var(--neon-cyan) !important;
+  box-shadow: 
+    inset 8px 0 20px -8px rgba(0, 240, 255, 0.2),
+    0 0 15px rgba(0, 240, 255, 0.04);
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+}
+
+.nav-item-hover {
+  position: relative;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid transparent;
+}
+
+.nav-item-hover::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 15%;
+  height: 70%;
+  width: 3px;
+  background: var(--neon-cyan);
+  opacity: 0;
+  border-radius: 0 4px 4px 0;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-item-hover:hover {
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.03);
+  color: #f8fafc !important;
+  padding-left: 1.15rem;
+}
+
+.nav-item-hover:hover::after {
+  opacity: 1;
+  box-shadow: 0 0 12px var(--neon-cyan);
+}
+
+/* ================= HIGH LEVEL CLASSIFIED INPUT FIELDS ================= */
+input, select, textarea {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: rgba(0, 240, 255, 0.5) !important;
+  box-shadow: 
+    0 0 16px rgba(0, 240, 255, 0.2),
+    inset 0 0 8px rgba(0, 240, 255, 0.05) !important;
+  background-color: rgba(3, 5, 12, 0.95) !important;
+}
+
+/* Custom cyber focus lines for key actions */
+.cyber-input-wrap {
+  position: relative;
+}
+
+/* ================= CUSTOM NEON BUTTON STYLES ================= */
+.btn-neon {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  z-index: 10;
+}
+
+.btn-neon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+
+.btn-neon:hover::before {
+  left: 150%;
+}
+
+.btn-neon-cyan {
+  border: 1px solid var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.04);
+  color: var(--neon-cyan);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.08);
+}
+
+.btn-neon-cyan:hover {
+  background: var(--neon-cyan);
+  color: var(--infra-dark-bg);
+  box-shadow: 
+    0 0 25px rgba(0, 240, 255, 0.45),
+    0 0 10px rgba(0, 240, 255, 0.2) !important;
+  font-weight: 700;
+}
+
+.btn-neon-purple {
+  border: 1px solid var(--neon-purple);
+  background: rgba(168, 85, 247, 0.04);
+  color: var(--neon-purple);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.08);
+}
+
+.btn-neon-purple:hover {
+  background: var(--neon-purple);
+  color: var(--infra-dark-bg);
+  box-shadow: 
+    0 0 25px rgba(168, 85, 247, 0.45),
+    0 0 10px rgba(168, 85, 247, 0.2) !important;
+  font-weight: 700;
+}
+
+.btn-neon-magenta {
+  border: 1px solid var(--neon-magenta);
+  background: rgba(255, 0, 127, 0.04);
+  color: var(--neon-magenta);
+  box-shadow: 0 0 15px rgba(255, 0, 127, 0.08);
+}
+
+.btn-neon-magenta:hover {
+  background: var(--neon-magenta);
+  color: #ffffff;
+  box-shadow: 
+    0 0 25px rgba(255, 0, 127, 0.45),
+    0 0 10px rgba(255, 0, 127, 0.2) !important;
+  font-weight: 700;
+}
+
+/* ================= SPECIALIZED INTELLIGENCE BADGES ================= */
+.badge-glow-critical {
+  color: #ff3c74;
+  background: rgba(255, 60, 116, 0.12);
+  border: 1px solid rgba(255, 60, 116, 0.3);
+  box-shadow: 
+    0 0 12px rgba(255, 60, 116, 0.18),
+    inset 0 0 6px rgba(255, 60, 116, 0.05);
+  text-shadow: 0 0 6px rgba(255, 60, 116, 0.3);
+}
+
+.badge-glow-high {
+  color: #c084fc;
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  box-shadow: 
+    0 0 12px rgba(168, 85, 247, 0.15),
+    inset 0 0 6px rgba(168, 85, 247, 0.05);
+  text-shadow: 0 0 6px rgba(168, 85, 247, 0.3);
+}
+
+.badge-glow-medium {
+  color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.12);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  box-shadow: 
+    0 0 12px rgba(0, 240, 255, 0.15),
+    inset 0 0 6px rgba(0, 240, 255, 0.05);
+  text-shadow: 0 0 6px rgba(0, 240, 255, 0.3);
+}
+
+.badge-glow-low {
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+/* Global Neon Status Indicators */
+.status-indicator-glow {
+  box-shadow: 0 0 12px currentColor;
+}
+
+/* ================= COMPREHENSIVE RECHARTS GRAPH/CHART CORRECTIONS ================= */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(255, 255, 255, 0.05) !important;
+  stroke-dasharray: 4 4 !important;
+}
+
+.recharts-curve.recharts-area-monotone {
+  stroke: var(--neon-cyan) !important;
+  filter: drop-shadow(0 0 12px rgba(0, 240, 255, 0.45));
+}
+
+.recharts-tooltip-cursor {
+  fill: rgba(0, 240, 255, 0.05) !important;
+}
+
+/* ================= INTERACTIVE FORENSIC BOARD NODE GRAPH ================= */
+.node-interactive {
+  transition: border-color 0.2s, box-shadow 0.25s, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: grab;
+}
+
+.node-interactive:active {
+  cursor: grabbing;
+}
+
+.node-interactive:hover {
+  transform: scale(1.04) translateY(-2px);
+  box-shadow: 
+    0 12px 30px rgba(0, 0, 0, 0.75),
+    0 0 25px currentColor;
+}
+
+/* ================= RADAR VISUAL SCANNERS & CORE GRID ================= */
+.radar-grid {
+  position: relative;
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 240, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.035) 1px, transparent 1px);
+}
+
+.radar-sweep {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 240, 255, 0) 0%,
+    rgba(0, 240, 255, 0.02) 75%,
+    rgba(0, 240, 255, 0.12) 100%
+  );
+  top: -100%;
+  animation: radarScan 4s linear infinite;
+  pointer-events: none;
+}
+
+/* ================= HUD SCANLINE OVERLAYS ================= */
+.scanlines {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanlines::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.05));
+  z-index: 10;
+  background-size: 100% 4px, 8px 100%;
+  pointer-events: none;
+  opacity: 0.1;
+}
+
+/* ================= GLITCHING & TELEMETRY SYSTEMS ================= */
+.cyber-glitch-hover {
+  position: relative;
+  transition: all 0.25s;
+}
+
+.cyber-glitch-hover:hover {
+  animation: glitchText 0.3s steps(2, start) infinite;
+  color: var(--neon-cyan) !important;
+}
+
+/* Loading HUD spinner mechanics */
+.hud-loading-spinner {
+  border: 2px solid transparent;
+  border-top-color: var(--neon-cyan);
+  border-bottom-color: var(--neon-purple);
+  filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.5));
+  animation: spinHUD 1.8s linear infinite;
+}
+
+/* Glow lines */
+.glow-accent-line {
+  position: relative;
+}
+
+.glow-accent-line::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+  box-shadow: 0 2px 12px rgba(0, 240, 255, 0.6);
+  animation: borderGlowFlow 4s linear infinite;
+}
+
+/* ================= ANIMATION COMPILERS ================= */
+@keyframes radarScan {
+  0% {
+    top: -100%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+@keyframes authFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(20px);
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes holographicPulse {
+  0%, 100% {
+    opacity: 0.75;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.25) drop-shadow(0 0 16px rgba(0, 240, 255, 0.7));
+  }
+}
+
+@keyframes spinHUD {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes borderGlowFlow {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* Modal overlays */
+.modal-overlay-fade {
+  animation: modalOverlayFadeIn 0.3s ease-out forwards;
+}
+
+.modal-content-slide {
+  animation: modalContentSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalOverlayFadeIn {
+  from { opacity: 0; backdrop-filter: blur(0px); }
+  to { opacity: 1; backdrop-filter: blur(8px); }
+}
+
+@keyframes modalContentSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(-30px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes glitchText {
+  0% {
+    text-shadow: 2px 0 var(--neon-magenta), -2px 0 var(--neon-cyan);
+    transform: translate(1px, -1px);
+  }
+  50% {
+    text-shadow: -2px 0 var(--neon-purple), 2px 0 var(--neon-cyan);
+    transform: translate(-1px, 1px);
+  }
+  100% {
+    text-shadow: 2px 0 var(--neon-cyan), -2px 0 var(--neon-magenta);
+    transform: translate(0px, 0px);
+  }
+}
+
+/* Sparks/Ripples */
+.pulse-glow-dot {
+  position: relative;
+}
+
+.pulse-glow-dot::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+  animation: pulseRipple 2s ease-out infinite;
+}
+
+@keyframes pulseRipple {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* ================= COMMERCIAL PREMIUM TRANSITIONS & OVERLAYS ================= */
+.premium-loading-screen {
+  background: radial-gradient(circle at center, #070a13 0%, #020306 100%);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s;
+}
+
+.glow-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.glow-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 45%,
+    rgba(0, 240, 255, 0.1) 50%,
+    transparent 55%
+  );
+  transform: rotate(45deg);
+  animation: premiumShimmer 4s infinite linear;
+  pointer-events: none;
+}
+
+@keyframes premiumShimmer {
+  0% { transform: translate(-30%, -30%) rotate(45deg); }
+  100% { transform: translate(30%, 30%) rotate(45deg); }
+}
+
+/* Micro bounce/hover effects for key visual panels list items */
+.hover-item-slide {
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.hover-item-slide:hover {
+  transform: translateX(4px);
+  border-color: rgba(0, 240, 255, 0.3) !important;
+  background: rgba(0, 240, 255, 0.03) !important;
+}
+
+/* Ultimate glowing button shadows */
+.premium-button-glow {
+  box-shadow: 0 4px 20px rgba(0, 240, 255, 0.15), inset 0 0 10px rgba(0, 240, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-button-glow:hover {
+  box-shadow: 0 8px 30px rgba(0, 240, 255, 0.35), inset 0 0 15px rgba(0, 240, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+/* Page transit fade in animation */
+.page-fade-in {
+  animation: pageSlideInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pageSlideInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Dynamic circle matrix spinning overlays */
+.orbit-spinner-concentric {
+  animation: rotateClockwise 20s linear infinite;
+}
+
+.orbit-spinner-reverse {
+  animation: rotateCounterClockwise 14s linear infinite;
+}
+
+@keyframes rotateClockwise {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotateCounterClockwise {
+  to { transform: rotate(-360deg); }
+}
